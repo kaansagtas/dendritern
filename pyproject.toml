@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dendritern"
+version = "0.1.0"
+description = "DendriTern: Three-Dimensional Metabolic Sparsity for Brain-Inspired Multimodal Foundation Models"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Kaan Sağtaş", email = "kaansagtas@gmail.com"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5.0",
+    "triton-windows>=3.1.0; sys_platform == 'win32'",
+    "triton>=3.1.0; sys_platform == 'linux'",
+    "nvidia-ml-py>=12.560.0",
+    "einops>=0.8.0",
+    "datasets>=3.0.0",
+    "transformers>=4.46.0",
+    "tokenizers>=0.20.0",
+    "Pillow>=10.4.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "scipy>=1.14.0",
+    "pytest>=8.3.0",
+    "tqdm>=4.66.0",
+    "requests>=2.32.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,214 @@
+{
+  "hadamard_paradox": {
+    "no_rotation": {
+      "zero_minicolumns_pct": 75.86669921875,
+      "kurtosis": 651.9146728515625,
+      "int4_quant_mse": 0.2512805461883545
+    },
+    "global_hadamard": {
+      "zero_minicolumns_pct": 0.0,
+      "kurtosis": 9.189244270324707,
+      "int4_quant_mse": 0.31797075271606445
+    },
+    "intra_column_h32": {
+      "zero_minicolumns_pct": 75.86669921875,
+      "kurtosis": 28.3065185546875,
+      "int4_quant_mse": 0.0664716511964798
+    }
+  },
+  "engram_prefetch": {
+    "host_params_m": 256.000768,
+    "vram_mb": 0.0,
+    "sync_ms_mean": 1.4087339999787218,
+    "sync_ms_std": 0.14542789091980043,
+    "async_ms_mean": 1.2632440000015777,
+    "async_ms_std": 0.16672004794992698
+  },
+  "mhc_fusion_kernel": {
+    "pytorch_ms_mean": 0.3390529999978753,
+    "pytorch_ms_std": 0.07203108728845269,
+    "triton_ms_mean": 0.11213699998734228,
+    "triton_ms_std": 0.0007438857503999607,
+    "speedup": 3.023560466537777
+  },
+  "kv_cache": [
+    {
+      "seq_len": 512,
+      "dense_fp16_bytes_per_tok": 524288,
+      "dendritern_bytes_per_tok": 116736.0,
+      "reduction_x": 4.491228070175438
+    },
+    {
+      "seq_len": 2048,
+      "dense_fp16_bytes_per_tok": 524288,
+      "dendritern_bytes_per_tok": 43008.0,
+      "reduction_x": 12.19047619047619
+    },
+    {
+      "seq_len": 8192,
+      "dense_fp16_bytes_per_tok": 524288,
+      "dendritern_bytes_per_tok": 24576.0,
+      "reduction_x": 21.333333333333332
+    },
+    {
+      "seq_len": 16384,
+      "dense_fp16_bytes_per_tok": 524288,
+      "dendritern_bytes_per_tok": 21504.0,
+      "reduction_x": 24.38095238095238
+    }
+  ],
+  "scaling": [
+    {
+      "scale": "75M-Trained",
+      "d_model": 512,
+      "d_ff": 2048,
+      "n_layers": 12,
+      "Dense-FP16": {
+        "tok_per_s_mean": 5729.259736442281,
+        "tok_per_s_std": 220.242373751325,
+        "watts_mean": 93.64862414907343,
+        "joules_per_tok_mean": 0.016315436897144243,
+        "joules_per_tok_std": 0.0013710573176775435,
+        "weight_vram_gb": 0.0234375
+      },
+      "Dense-Ternary": {
+        "tok_per_s_mean": 4177.725332186083,
+        "tok_per_s_std": 88.2235886914957,
+        "watts_mean": 83.76255051684774,
+        "joules_per_tok_mean": 0.02005671205090329,
+        "joules_per_tok_std": 0.0030310389700567105,
+        "weight_vram_gb": 0.0032958984375
+      },
+      "Unstructured-Sparse": {
+        "tok_per_s_mean": 3436.139864773555,
+        "tok_per_s_std": 37.90268685732567,
+        "watts_mean": 81.05501454022989,
+        "joules_per_tok_mean": 0.023595166932459166,
+        "joules_per_tok_std": 0.001163652308312097,
+        "weight_vram_gb": 0.02342364192008972
+      },
+      "DendriTern": {
+        "tok_per_s_mean": 4248.7246882905,
+        "tok_per_s_std": 175.68022493583356,
+        "watts_mean": 51.63939307471264,
+        "joules_per_tok_mean": 0.01226391005375597,
+        "joules_per_tok_std": 0.004356457025845487,
+        "weight_vram_gb": 0.0032958984375
+      }
+    },
+    {
+      "scale": "1B-Scale",
+      "d_model": 2048,
+      "d_ff": 8192,
+      "n_layers": 16,
+      "Dense-FP16": {
+        "tok_per_s_mean": 1208.424806796987,
+        "tok_per_s_std": 36.0361438940001,
+        "watts_mean": 236.512649407459,
+        "joules_per_tok_mean": 0.1946064618585071,
+        "joules_per_tok_std": 0.03734097698215812,
+        "weight_vram_gb": 0.5
+      },
+      "Dense-Ternary": {
+        "tok_per_s_mean": 948.8188519173736,
+        "tok_per_s_std": 0.07949941852557134,
+        "watts_mean": 248.45375776573786,
+        "joules_per_tok_mean": 0.26185565497362717,
+        "joules_per_tok_std": 0.002593126712919658,
+        "weight_vram_gb": 0.0703125
+      },
+      "Unstructured-Sparse": {
+        "tok_per_s_mean": 887.8790518770147,
+        "tok_per_s_std": 0.05369838231782735,
+        "watts_mean": 227.02462297297296,
+        "joules_per_tok_mean": 0.2556934983503501,
+        "joules_per_tok_std": 0.005354156886380315,
+        "weight_vram_gb": 0.5000056028366089
+      },
+      "DendriTern": {
+        "tok_per_s_mean": 3254.435092460455,
+        "tok_per_s_std": 9.155002045458625,
+        "watts_mean": 225.8753605255801,
+        "joules_per_tok_mean": 0.06940602599526195,
+        "joules_per_tok_std": 0.00027417804816556277,
+        "weight_vram_gb": 0.0703125
+      }
+    },
+    {
+      "scale": "3B-Scale",
+      "d_model": 3072,
+      "d_ff": 8192,
+      "n_layers": 24,
+      "Dense-FP16": {
+        "tok_per_s_mean": 558.6197337422152,
+        "tok_per_s_std": 0.09707210866564932,
+        "watts_mean": 254.02391490535607,
+        "joules_per_tok_mean": 0.45473598286506,
+        "joules_per_tok_std": 0.011577848210163971,
+        "weight_vram_gb": 1.125
+      },
+      "Dense-Ternary": {
+        "tok_per_s_mean": 427.6540798007933,
+        "tok_per_s_std": 0.05479638178203427,
+        "watts_mean": 248.63755476426795,
+        "joules_per_tok_mean": 0.5813983071071191,
+        "joules_per_tok_std": 0.004463903741583787,
+        "weight_vram_gb": 0.158203125
+      },
+      "Unstructured-Sparse": {
+        "tok_per_s_mean": 389.28816403508506,
+        "tok_per_s_std": 0.020209011809415554,
+        "watts_mean": 229.09764875167784,
+        "joules_per_tok_mean": 0.5885044375591402,
+        "joules_per_tok_std": 0.011339321603379495,
+        "weight_vram_gb": 1.1250895857810974
+      },
+      "DendriTern": {
+        "tok_per_s_mean": 1509.983390707682,
+        "tok_per_s_std": 0.17039048158866427,
+        "watts_mean": 228.97916267005263,
+        "joules_per_tok_mean": 0.15164348187964988,
+        "joules_per_tok_std": 0.0005145260566786654,
+        "weight_vram_gb": 0.158203125
+      }
+    },
+    {
+      "scale": "7B-Scale",
+      "d_model": 4096,
+      "d_ff": 11008,
+      "n_layers": 32,
+      "Dense-FP16": {
+        "tok_per_s_mean": 237.65621315542953,
+        "tok_per_s_std": 0.02295401682625634,
+        "watts_mean": 254.07695412785606,
+        "joules_per_tok_mean": 1.0690929274742427,
+        "joules_per_tok_std": 0.02280038905630197,
+        "weight_vram_gb": 2.6875
+      },
+      "Dense-Ternary": {
+        "tok_per_s_mean": 182.14608840387123,
+        "tok_per_s_std": 0.023142233591249395,
+        "watts_mean": 250.97533900628642,
+        "joules_per_tok_mean": 1.3778787210718928,
+        "joules_per_tok_std": 0.006556940825292358,
+        "weight_vram_gb": 0.3779296875
+      },
+      "Unstructured-Sparse": {
+        "tok_per_s_mean": 161.52670035643683,
+        "tok_per_s_std": 0.012314553765289483,
+        "watts_mean": 234.53164072067426,
+        "joules_per_tok_mean": 1.4519680901885503,
+        "joules_per_tok_std": 0.021080615047800295,
+        "weight_vram_gb": 2.6865642070770264
+      },
+      "DendriTern": {
+        "tok_per_s_mean": 674.9816201843142,
+        "tok_per_s_std": 0.19605921718286143,
+        "watts_mean": 240.33640529801323,
+        "joules_per_tok_mean": 0.35606440359845515,
+        "joules_per_tok_std": 0.002778218945206943,
+        "weight_vram_gb": 0.3779296875
+      }
+    }
+  ]
+}
